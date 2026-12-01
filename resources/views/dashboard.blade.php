@@ -63,21 +63,26 @@
 
         <section class="panel">
             <h2>Por estado</h2>
-            <div class="tbl">
-                <table>
-                    <thead><tr><th scope="col">UF</th><th scope="col">Estado</th><th scope="col" class="r">Avaliados</th><th scope="col" class="r">Abaixo da Prata</th><th scope="col" class="r">% abaixo</th></tr></thead>
-                    <tbody>
-                        @foreach ($byState as $s)
-                            <tr>
-                                <td><b>{{ $s['uf'] }}</b></td>
-                                <td>{{ $s['name'] }}</td>
-                                <td class="r num">{{ number_format($s['evaluated'], 0, ',', '.') }}</td>
-                                <td class="r num">{{ number_format($s['below'], 0, ',', '.') }}</td>
-                                <td class="r num">{{ $s['evaluated'] ? number_format($s['below'] / $s['evaluated'] * 100, 0, ',', '.') : 0 }}%</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <div class="state-wrap">
+                <figure class="map-fig">
+                    <x-state-map :states="$byState" />
+                    <figcaption class="note">Cor mais forte: maior parte dos órgãos avaliados abaixo da Prata. Clique num estado para ver os órgãos.</figcaption>
+                </figure>
+                <div class="tbl">
+                    <table>
+                        <thead><tr><th scope="col">Estado</th><th scope="col" class="r">Avaliados</th><th scope="col" class="r">Abaixo da Prata</th><th scope="col" class="r">%</th></tr></thead>
+                        <tbody>
+                            @foreach ($byState as $s)
+                                <tr>
+                                    <td><a href="{{ route('agencies.index', ['uf' => $s['uf']]) }}"><b>{{ $s['uf'] }}</b> · {{ $s['name'] }}</a></td>
+                                    <td class="r num">{{ number_format($s['evaluated'], 0, ',', '.') }}</td>
+                                    <td class="r num">{{ number_format($s['below'], 0, ',', '.') }}</td>
+                                    <td class="r num">{{ $s['evaluated'] ? number_format($s['below'] / $s['evaluated'] * 100, 0, ',', '.') : 0 }}%</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
         @if ($lastImport)

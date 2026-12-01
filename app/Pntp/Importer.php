@@ -102,6 +102,7 @@ class Importer
         }
 
         $this->refreshLatest();
+        app(LeadScorer::class)->scoreAll();
         arsort($counts);
 
         return ImportRun::create([

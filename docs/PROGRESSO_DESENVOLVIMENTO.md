@@ -10,8 +10,18 @@
 - Conferência com os arquivos reais: 12.040 órgãos; 7.997 abaixo da Prata em 2026, igual ao relatório de prospecção e aos totais por nível do site do PNTP.
 - 23 testes automatizados (127 verificações) passando em SQLite e MySQL 8.
 
+## Fase 2: inteligência (01/12/2026)
+
+- Pontuação do lead de 0 a 100 com oito regras e pesos ajustáveis pelo gestor (tela Pontuação), recalculada a cada importação.
+- População estimada do IBGE para os 5.570 municípios (`php artisan ibge:populacao`), usada na pontuação e na lista.
+- Lista de órgãos com filtros por estado, tipo, nível, situação (leads, abaixo da Prata, perderam selo, sem nota), pontuação mínima e busca por nome ou município; ordenação por pontuação, nota, população ou nome.
+- Exportação da lista filtrada para Excel, com motivos da pontuação.
+- Ficha do órgão: motivos da pontuação, órgão irmão do mesmo município, gráfico da nota por ciclo com a linha dos 75% e histórico completo.
+- Mapa do Brasil no painel com o percentual abaixo da Prata por estado, ligado à lista.
+- Com os dados reais: 9.010 órgãos pontuados; maiores notas 85 (ex.: Sorocaba e Maringá).
+- 31 testes automatizados (189 verificações) passando em SQLite e MySQL 8.
+
 ## Próximas fases
 
-2. Inteligência: lista com filtros, ficha do órgão, pontuação do lead, mapa, exportação para Excel.
 3. CRM: funil, contatos, atividades, lembretes e carteira por vendedor.
 4. Diagnóstico em PDF e implantação na VPS.

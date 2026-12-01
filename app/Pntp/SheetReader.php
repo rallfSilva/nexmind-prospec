@@ -42,6 +42,7 @@ final class SheetReader
                     if ($header === null) {
                         $header = array_map(fn ($h) => Text::fixEncoding(trim((string) $h)), $cells);
                         $this->format = self::detect($header);
+
                         continue;
                     }
                     if (count(array_filter($cells, fn ($c) => $c !== null && $c !== '')) === 0) {

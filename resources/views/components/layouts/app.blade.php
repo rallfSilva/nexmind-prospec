@@ -2,6 +2,8 @@
 @php
     $nav = [
         ['dashboard', 'Painel', 'layout-dashboard', null],
+        ['agencies.*', 'Órgãos', 'building-2', null],
+        ['score.edit', 'Pontuação', 'filter', 'manage-data'],
         ['imports.index', 'Importações PNTP', 'upload', 'manage-data'],
         ['users.index', 'Usuários', 'users', 'admin'],
     ];
@@ -17,7 +19,7 @@
             <nav>
                 @foreach ($nav as [$route, $label, $icon, $ability])
                     @if (! $ability || auth()->user()->can($ability))
-                        <a href="{{ route($route) }}" @class(['on' => request()->routeIs($route)]) @if (request()->routeIs($route)) aria-current="page" @endif>
+                        <a href="{{ route(str_replace('.*', '.index', $route)) }}" @class(['on' => request()->routeIs($route)]) @if (request()->routeIs($route)) aria-current="page" @endif>
                             <x-icon :name="$icon" width="16" height="16" />{{ $label }}
                         </a>
                     @endif

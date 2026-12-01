@@ -13,7 +13,7 @@ class Municipality extends Model
 
     protected $keyType = 'int';
 
-    protected $fillable = ['ibge', 'name', 'name_key', 'uf', 'population'];
+    protected $fillable = ['ibge', 'name', 'name_key', 'uf', 'population', 'population_year'];
 
     public function agencies(): HasMany
     {
