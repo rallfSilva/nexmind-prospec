@@ -33,6 +33,12 @@
             </select>
         </div>
         <div class="field">
+            <label for="carteira">Carteira</label>
+            <select class="inp" id="carteira" name="carteira">
+                @foreach ($portfolios as $key => $label)<option value="{{ $key }}" @selected($filters['carteira'] === $key)>{{ $label }}</option>@endforeach
+            </select>
+        </div>
+        <div class="field">
             <label for="pontuacao_min">Pontuação mínima</label>
             <input class="inp" id="pontuacao_min" name="pontuacao_min" type="number" min="0" max="100" value="{{ $filters['pontuacao_min'] ?: '' }}" placeholder="0">
         </div>
@@ -62,7 +68,7 @@
                 <table>
                     <thead><tr>
                         <th scope="col" class="r">Pontuação</th><th scope="col">Órgão</th><th scope="col">UF</th><th scope="col">Tipo</th>
-                        <th scope="col">Nível</th><th scope="col" class="r">Nota</th><th scope="col">Antes</th><th scope="col" class="r">População</th>
+                        <th scope="col">Nível</th><th scope="col" class="r">Nota</th><th scope="col">Antes</th><th scope="col" class="r">População</th><th scope="col">Prospecção</th>
                     </tr></thead>
                     <tbody>
                         @foreach ($agencies as $a)
@@ -75,6 +81,7 @@
                                 <td class="r num">{{ $a->latest_index !== null ? number_format($a->latest_index, 1, ',', '.').'%' : '—' }}</td>
                                 <td>{{ $a->previous_level ?? '—' }}</td>
                                 <td class="r num">{{ $a->population ? number_format($a->population, 0, ',', '.') : '—' }}</td>
+                                <td>@if ($a->crm_stage)<span class="stage st-{{ $a->crm_stage }}">{{ \App\Crm\Stage::label($a->crm_stage) }}</span><br><span class="small">{{ $a->owner_name ?? 'sem responsável' }}</span>@else<span class="small">livre</span>@endif</td>
                             </tr>
                         @endforeach
                     </tbody>

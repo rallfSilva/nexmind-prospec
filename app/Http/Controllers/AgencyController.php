@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Crm\Stage;
 use App\Models\Agency;
 use App\Models\Evaluation;
+use App\Models\User;
 use App\Pntp\Kind;
 use App\Pntp\LeadScorer;
 use App\Pntp\Level;
@@ -35,6 +37,13 @@ class AgencyController extends Controller
         'todos' => 'Todos, inclusive com selo',
     ];
 
+    public const PORTFOLIOS = [
+        '' => 'Todos',
+        'livres' => 'Livres (sem responsável)',
+        'minha' => 'Minha carteira',
+        'funil' => 'Já no funil',
+    ];
+
     public function index(Request $request): View
     {
         $filters = $this->filters($request);
@@ -49,6 +58,7 @@ class AgencyController extends Controller
             'levels' => array_reverse(array_keys(Level::ORDER)),
             'sorts' => self::SORTS,
             'situations' => self::SITUATIONS,
+            'portfolios' => self::PORTFOLIOS,
         ]);
     }
 
@@ -62,7 +72,7 @@ class AgencyController extends Controller
             $writer = new Writer;
             $writer->openToFile('php://output');
             $bold = (new Style)->setFontBold();
-            $writer->addRow(Row::fromValues(['UF', 'Município', 'Órgão', 'Tipo', 'Nível atual', 'Nota atual (%)', 'Ciclo', 'Nível anterior', 'Pontuação', 'Motivos', 'População', 'Site', 'Código PNTP', 'IBGE'], $bold));
+            $writer->addRow(Row::fromValues(['UF', 'Município', 'Órgão', 'Tipo', 'Nível atual', 'Nota atual (%)', 'Ciclo', 'Nível anterior', 'Pontuação', 'Motivos', 'População', 'Site', 'Código PNTP', 'IBGE', 'Etapa no funil', 'Responsável'], $bold));
             $labels = array_map(fn ($r) => $r['label'], LeadScorer::RULES);
             $query->chunk(1000, function ($rows) use ($writer, $labels) {
                 foreach ($rows as $a) {
@@ -70,6 +80,7 @@ class AgencyController extends Controller
                     $writer->addRow(Row::fromValues([
                         $a->uf, $a->municipality_name, $a->name, $a->kindLabel(), $a->latest_level, $a->latest_index, $a->latest_cycle,
                         $a->previous_level, $a->lead_score, $reasons, $a->population, $a->site, $a->pntp_entity_id, $a->municipality_ibge,
+                        $a->crm_stage ? Stage::label($a->crm_stage) : null, $a->owner_name,
                     ]));
                 }
             });
@@ -79,9 +90,13 @@ class AgencyController extends Controller
 
     public function show(Agency $agency): View
     {
-        $agency->load(['evaluations', 'municipality']);
+        $agency->load(['evaluations', 'municipality', 'opportunity.owner', 'contacts', 'reminders.user']);
+        $user = request()->user();
 
         return view('agencies.show', [
+            'activities' => $agency->activities()->with('user:id,name')->limit(100)->get(),
+            'canWork' => $user->canWork($agency),
+            'sellers' => $user->canManageData() ? User::where('active', true)->orderBy('name')->get(['id', 'name']) : collect(),
             'agency' => $agency,
             'sibling' => $agency->sibling(),
             'rules' => LeadScorer::RULES,
@@ -101,6 +116,7 @@ class AgencyController extends Controller
             'nivel' => $levels,
             'situacao' => array_key_exists((string) $request->query('situacao'), self::SITUATIONS) ? (string) $request->query('situacao') : 'leads',
             'pontuacao_min' => max(0, min(100, (int) $request->query('pontuacao_min', 0))),
+            'carteira' => array_key_exists((string) $request->query('carteira'), self::PORTFOLIOS) ? (string) $request->query('carteira') : '',
             'ordem' => array_key_exists((string) $request->query('ordem'), self::SORTS) ? (string) $request->query('ordem') : 'pontuacao',
         ];
     }
@@ -111,7 +127,9 @@ class AgencyController extends Controller
         $latest = Evaluation::max('cycle');
         $q = Agency::query()
             ->leftJoin('municipalities', 'municipalities.ibge', '=', 'agencies.municipality_ibge')
-            ->select('agencies.*', 'municipalities.name as municipality_name', 'municipalities.population as population');
+            ->leftJoin('opportunities', 'opportunities.agency_id', '=', 'agencies.id')
+            ->leftJoin('users as owners', 'owners.id', '=', 'opportunities.user_id')
+            ->select('agencies.*', 'municipalities.name as municipality_name', 'municipalities.population as population', 'opportunities.stage as crm_stage', 'owners.name as owner_name');
 
         match ($f['situacao']) {
             'leads' => $q->whereNotNull('agencies.lead_score'),
@@ -119,6 +137,12 @@ class AgencyController extends Controller
             'perdeu' => $q->where('agencies.latest_cycle', $latest)->whereIn('agencies.latest_level', Level::BELOW_SILVER)->whereIn('agencies.previous_level', Level::SEALS),
             'sem_nota' => $q->whereNotNull('agencies.lead_score')->where(fn ($w) => $w->where('agencies.latest_cycle', '<', $latest)->orWhere('agencies.latest_level', Level::NOT_EVALUATED)),
             default => $q->whereNotNull('agencies.pntp_entity_id'),
+        };
+        match ($f['carteira']) {
+            'livres' => $q->whereNull('opportunities.user_id'),
+            'minha' => $q->where('opportunities.user_id', request()->user()->id),
+            'funil' => $q->whereNotNull('opportunities.id'),
+            default => null,
         };
         if ($f['uf']) {
             $q->where('agencies.uf', $f['uf']);

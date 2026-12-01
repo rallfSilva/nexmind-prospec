@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -42,6 +43,22 @@ class User extends Authenticatable
     public function canManageData(): bool
     {
         return in_array($this->role, ['admin', 'gestor'], true);
+    }
+
+    /** Gestor e administrador trabalham em qualquer órgão; o vendedor, nos dele e nos sem responsável. */
+    public function canWork(Agency $agency): bool
+    {
+        if ($this->canManageData()) {
+            return true;
+        }
+        $owner = $agency->opportunity?->user_id;
+
+        return $owner === null || $owner === $this->id;
+    }
+
+    public function opportunities(): HasMany
+    {
+        return $this->hasMany(Opportunity::class);
     }
 
     public function roleLabel(): string

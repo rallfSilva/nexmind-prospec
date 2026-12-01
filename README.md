@@ -58,6 +58,16 @@ está em Elevado (25), transparência crítica (20), sem nota no último ciclo (
 prefeitura e câmara juntas (15), tamanho do município (até 15), nível Básico (12)
 e caiu de nível (10). O gestor ajusta os pesos na tela Pontuação.
 
+## CRM
+
+- **Ficha do órgão**: "Adicionar à minha carteira" abre a oportunidade no funil. Ali ficam a etapa, o valor estimado, os contatos (com link de WhatsApp), o histórico comercial e os lembretes.
+- **Funil**: colunas por etapa (Novo lead, Primeiro contato, Diagnóstico apresentado, Proposta enviada, Negociação, Ganho, Perdido). A perda exige motivo.
+- **Agenda**: lembretes atrasados, de hoje e dos próximos dias. O menu mostra quantos vencem hoje.
+- **Carteiras** (gestor): oportunidades por etapa, valor em aberto, vendas ganhas e lembretes atrasados de cada vendedor.
+
+O vendedor trabalha nos órgãos dele e nos que estão livres; nos dos colegas, só consulta.
+O gestor e o administrador abrem, repassam e editam qualquer oportunidade.
+
 ## Testes
 
 ```bash
@@ -68,4 +78,4 @@ php artisan test
 
 - **Administrador**: tudo, inclusive usuários.
 - **Gestor comercial**: importa dados e vê todo o território.
-- **Vendedor**: trabalha nos órgãos da carteira dele.
+- **Vendedor**: trabalha nos órgãos da carteira dele e pega órgãos livres.
