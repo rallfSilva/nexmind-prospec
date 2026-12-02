@@ -42,6 +42,22 @@ Reimportar um ciclo substitui as notas dele sem duplicar órgãos.
 | 2023 a 2025 | Código da entidade no PNTP | Traz código IBGE e linhas "Não Avaliado". |
 | 2026 | Código da entidade no PNTP | Nota de 0 a 100, sem município, acentos corrompidos (corrigidos na importação). |
 
+## População e pontuação do lead
+
+```bash
+php artisan ibge:populacao
+```
+
+Busca a estimativa de população mais recente do IBGE (tabela 6579) para os
+5.570 municípios e recalcula a pontuação. Sem internet, use
+`--arquivo=resposta-ibge.json` com o JSON já baixado da mesma API.
+
+A pontuação (0 a 100) vale só para órgãos sem selo no ciclo mais recente e é
+recalculada a cada importação. Cada regra soma o seu peso: perdeu o selo (30),
+está em Elevado (25), transparência crítica (20), sem nota no último ciclo (15),
+prefeitura e câmara juntas (15), tamanho do município (até 15), nível Básico (12)
+e caiu de nível (10). O gestor ajusta os pesos na tela Pontuação.
+
 ## Testes
 
 ```bash
