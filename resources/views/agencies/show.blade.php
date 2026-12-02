@@ -1,13 +1,19 @@
 <x-layouts.app :title="$agency->name">
     @php($evals = $agency->evaluations)
     @php($points = $evals->filter(fn ($e) => $e->evaluated && $e->transparency_index !== null)->values())
-    <header class="head">
+    <header class="head row-between">
+        <div>
         <p class="small"><a href="{{ route('agencies.index') }}">← Órgãos</a></p>
         <h1>{{ $agency->name }}</h1>
         <p class="muted">
             {{ $agency->kindLabel() }} · {{ $agency->municipality?->name ? $agency->municipality->name.' · ' : '' }}{{ \App\Pntp\States::NAMES[$agency->uf] ?? $agency->uf }}
             @if ($agency->municipality?->population) · {{ number_format($agency->municipality->population, 0, ',', '.') }} habitantes (IBGE {{ $agency->municipality->population_year }})@endif
         </p>
+        </div>
+        <div class="actions-row">
+            <a class="btn" href="{{ route('agencies.diagnosis', $agency) }}" target="_blank" rel="noopener"><x-icon name="file-text" width="16" height="16" />Ver diagnóstico em PDF</a>
+            <a class="btn btn-primary" href="{{ route('agencies.diagnosis', [$agency, 'baixar' => 1]) }}"><x-icon name="download" width="16" height="16" />Baixar</a>
+        </div>
     </header>
 
     <section class="kpis">
@@ -71,6 +77,18 @@
             @endif
         </section>
     </div>
+
+    @if ($dimensions->isNotEmpty())
+        <section class="panel">
+            <h2>Atendimento por dimensão no ciclo {{ $answersCycle }}</h2>
+            <ul class="bars dims">
+                @foreach ($dimensions as $d)
+                    <li><span>{{ $d->name }}</span><span class="track"><span @class(['fill', 'low' => $d->pct < 30, 'mid' => $d->pct >= 30 && $d->pct < 75]) style="width: {{ max(1, $d->pct) }}%"></span></span><b class="num">{{ $d->pct }}%</b></li>
+                @endforeach
+            </ul>
+            <p class="note">Itens da matriz do PNTP atendidos na avaliação final. A lista do que falta publicar está no diagnóstico em PDF.</p>
+        </section>
+    @endif
 
     <section class="panel">
         <h2>Histórico no PNTP</h2>

@@ -6,6 +6,7 @@ use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CrmController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DiagnosisController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\PipelineController;
 use App\Http\Controllers\PortfolioController;
@@ -26,6 +27,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/orgaos/exportar', [AgencyController::class, 'export'])->name('agencies.export');
     Route::get('/orgaos/{agency}', [AgencyController::class, 'show'])->name('agencies.show');
 
+    Route::get('/orgaos/{agency}/diagnostico', DiagnosisController::class)->name('agencies.diagnosis');
     Route::post('/orgaos/{agency}/oportunidade', [CrmController::class, 'start'])->name('crm.start');
     Route::put('/orgaos/{agency}/oportunidade', [CrmController::class, 'update'])->name('crm.update');
     Route::post('/orgaos/{agency}/contatos', [CrmController::class, 'storeContact'])->name('crm.contacts.store');

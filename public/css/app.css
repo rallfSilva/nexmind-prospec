@@ -217,3 +217,12 @@ a.late{color:var(--bad);font-weight:700}
 .board .move .btn{padding:5px 10px;font-size:13px}
 .empty-col{text-align:center;padding:10px 0}
 @media (max-width:860px){.activity-form{grid-template-columns:1fr 1fr}.activity-form .grow{grid-column:1/-1}}
+
+/* Fase 4: diagnóstico */
+.actions-row{display:flex;gap:8px;flex-wrap:wrap}
+.bars.dims li{grid-template-columns:minmax(140px,240px) minmax(0,1fr) 52px;font-size:13.5px}
+.bars.dims .track{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.bars.dims .fill{display:block;height:100%;background:var(--brand);border-radius:5px}
+.bars.dims .fill.mid{background:var(--accent)}
+.bars.dims .fill.low{background:var(--bad)}
+@media (max-width:600px){.bars.dims li{grid-template-columns:1fr 52px}.bars.dims .track{grid-column:1/-1;grid-row:2}}

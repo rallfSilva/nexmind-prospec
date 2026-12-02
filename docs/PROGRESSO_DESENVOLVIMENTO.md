@@ -33,6 +33,15 @@
 - Permissões: vendedor edita os próprios órgãos e os livres; gestor e administrador, todos.
 - 40 testes automatizados (294 verificações) passando em SQLite e MySQL 8.
 
-## Próximas fases
+## Fase 4: diagnóstico em PDF e preparação da implantação (02/12/2026)
 
-4. Diagnóstico em PDF e implantação na VPS.
+- `php artisan pntp:respostas` importa as respostas por critério dos 27 estados. Para caber numa VPS pequena, guarda só o resumo por dimensão e os itens não atendidos.
+- Com o ZIP de 2026: 2.806.207 respostas lidas, 10.879 órgãos (todos os avaliados no ciclo) e 1.018.312 itens não atendidos guardados.
+- Diagnóstico em PDF na ficha do órgão. Traz nível, índice, essenciais, quanto falta para o selo, posição no estado, média estadual e nacional, evolução nos ciclos, atendimento por dimensão e a lista do que falta publicar, critério por critério. Termina com a apresentação da NexMind e o consultor que gerou o documento.
+- Painel de atendimento por dimensão na própria ficha.
+- Implantação preparada: `deploy/instalar-servidor.sh` (Nginx, PHP 8.3, MySQL 8, firewall e Certbot), `deploy/atualizar.sh`, configuração do Nginx, `.env` de produção e o guia `docs/IMPLANTACAO.md`. Falta executar na VPS, quando o acesso for liberado.
+- 44 testes automatizados (329 verificações) passando em SQLite e MySQL 8.
+
+## Próximos passos
+
+- Executar a implantação na VPS da Hostinger assim que o acesso for enviado.

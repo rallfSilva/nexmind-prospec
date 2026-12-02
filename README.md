@@ -58,6 +58,26 @@ está em Elevado (25), transparência crítica (20), sem nota no último ciclo (
 prefeitura e câmara juntas (15), tamanho do município (até 15), nível Básico (12)
 e caiu de nível (10). O gestor ajusta os pesos na tela Pontuação.
 
+## Diagnóstico em PDF
+
+```bash
+php artisan pntp:respostas dados_pntp_2026.zip
+```
+
+Lê as planilhas `respostas_<UF>_<ano>.xlsx` do ZIP (cerca de 2,8 milhões de respostas
+em 2026). Para cada órgão, guarda quantos itens ele atendeu em cada dimensão e quais
+itens não atendeu. Na ficha do órgão, o botão **Ver diagnóstico em PDF** gera um
+documento para entregar ao cliente com:
+
+- o nível, o índice, os essenciais e quanto falta para o selo;
+- a posição entre os órgãos do mesmo tipo no estado e a média nacional;
+- a evolução nos ciclos e o atendimento por dimensão;
+- a lista do que falta publicar, critério por critério.
+
+## Implantação
+
+Veja [docs/IMPLANTACAO.md](docs/IMPLANTACAO.md) e os scripts da pasta `deploy/`.
+
 ## CRM
 
 - **Ficha do órgão**: "Adicionar à minha carteira" abre a oportunidade no funil. Ali ficam a etapa, o valor estimado, os contatos (com link de WhatsApp), o histórico comercial e os lembretes.

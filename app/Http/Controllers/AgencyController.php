@@ -6,6 +6,7 @@ use App\Crm\Stage;
 use App\Models\Agency;
 use App\Models\Evaluation;
 use App\Models\User;
+use App\Pntp\Diagnosis;
 use App\Pntp\Kind;
 use App\Pntp\LeadScorer;
 use App\Pntp\Level;
@@ -93,7 +94,11 @@ class AgencyController extends Controller
         $agency->load(['evaluations', 'municipality', 'opportunity.owner', 'contacts', 'reminders.user']);
         $user = request()->user();
 
+        $diagnosis = app(Diagnosis::class)->build($agency);
+
         return view('agencies.show', [
+            'dimensions' => $diagnosis['dimensions'],
+            'answersCycle' => $diagnosis['answersCycle'],
             'activities' => $agency->activities()->with('user:id,name')->limit(100)->get(),
             'canWork' => $user->canWork($agency),
             'sellers' => $user->canManageData() ? User::where('active', true)->orderBy('name')->get(['id', 'name']) : collect(),
