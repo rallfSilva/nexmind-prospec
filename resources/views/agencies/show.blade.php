@@ -17,6 +17,8 @@
         <div class="kpi"><span>Portal atual</span>@if ($agency->site)<a class="site" href="{{ $agency->site }}" target="_blank" rel="noopener noreferrer">{{ \Illuminate\Support\Str::limit(preg_replace('#^https?://(www\.)?#', '', $agency->site), 34) }}</a>@else<b>—</b>@endif<small>informado ao PNTP</small></div>
     </section>
 
+    @include('agencies._crm')
+
     <div class="grid2">
         <section class="panel">
             <h2>Por que abordar</h2>

@@ -1,7 +1,7 @@
 <x-layouts.app title="Usuários">
     <header class="head">
         <h1>Usuários</h1>
-        <p class="muted">Administrador gerencia tudo. Gestor comercial importa dados e vê todo o território. Vendedor trabalha nos órgãos da carteira dele (a partir da fase 3).</p>
+        <p class="muted">Administrador gerencia tudo. Gestor comercial importa dados e vê todo o território. Vendedor trabalha nos órgãos da carteira dele e nos que estão livres.</p>
     </header>
     @if ($errors->any())<div class="alert" role="alert">{{ $errors->first() }}</div>@endif
 

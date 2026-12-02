@@ -21,7 +21,18 @@
 - Com os dados reais: 9.010 órgãos pontuados; maiores notas 85 (ex.: Sorocaba e Maringá).
 - 31 testes automatizados (189 verificações) passando em SQLite e MySQL 8.
 
+## Fase 3: CRM (01/12/2026)
+
+- Oportunidade por órgão, com responsável, etapa, valor estimado e motivo da perda (obrigatório ao perder).
+- Na ficha do órgão: abrir ou repassar a oportunidade, contatos com telefone, WhatsApp e e-mail, histórico comercial (ligação, WhatsApp, e-mail, reunião, visita, anotação) e lembretes.
+- Mudanças de etapa e de responsável são gravadas automaticamente no histórico.
+- Funil de vendas em colunas, com filtro por carteira, mudança de etapa direto no cartão e opção de ver ganhos e perdidos.
+- Agenda com lembretes atrasados, de hoje, dos próximos 7 dias e concluídos; contador no menu.
+- Tela Carteiras para o gestor, com números por vendedor e lembretes atrasados.
+- Lista de órgãos com filtro de carteira (livres, minha, já no funil) e coluna da etapa; exportação com etapa e responsável.
+- Permissões: vendedor edita os próprios órgãos e os livres; gestor e administrador, todos.
+- 40 testes automatizados (294 verificações) passando em SQLite e MySQL 8.
+
 ## Próximas fases
 
-3. CRM: funil, contatos, atividades, lembretes e carteira por vendedor.
 4. Diagnóstico em PDF e implantação na VPS.

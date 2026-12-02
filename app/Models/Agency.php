@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /** Órgão avaliado pelo PNTP: prefeitura, câmara, consórcio, estatal ou outro. */
 class Agency extends Model
@@ -31,6 +32,26 @@ class Agency extends Model
     public function evaluations(): HasMany
     {
         return $this->hasMany(Evaluation::class)->orderBy('cycle');
+    }
+
+    public function opportunity(): HasOne
+    {
+        return $this->hasOne(Opportunity::class);
+    }
+
+    public function contacts(): HasMany
+    {
+        return $this->hasMany(Contact::class)->orderBy('name');
+    }
+
+    public function activities(): HasMany
+    {
+        return $this->hasMany(Activity::class)->orderByDesc('happened_at')->orderByDesc('id');
+    }
+
+    public function reminders(): HasMany
+    {
+        return $this->hasMany(Reminder::class)->orderBy('due_at');
     }
 
     public function kindLabel(): string

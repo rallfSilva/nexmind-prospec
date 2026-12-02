@@ -164,3 +164,56 @@ tr.off td{opacity:.55}
 .map .cnt{font-size:12px;fill:var(--fg)}
 .map .on-dark{fill:#fff}
 @media (max-width:860px){.state-wrap{grid-template-columns:1fr}}
+
+/* Fase 3: CRM */
+.badge{margin-left:auto;background:var(--accent);color:#1b1b1b;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 7px;line-height:18px}
+.inline-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.inline-form .grow{flex:1 1 220px}
+.check{display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.crm .crm-forms{display:grid;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.stage{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 8px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand-ink)}
+.stage.st-ganho{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.stage.st-perdido{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{color:var(--teal)}}
+:root[data-theme="dark"] .stage{color:var(--teal)}
+.contact{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.contact .links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;margin-top:2px}
+.contact .links a{display:inline-flex;gap:5px;align-items:center}
+.contact p{margin:4px 0 0}
+.iconbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;width:32px;height:32px;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn:hover{border-color:var(--brand);color:var(--brand)}
+.iconbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.iconbtn:disabled{opacity:.4;cursor:not-allowed}
+details.add{margin-top:14px}
+details.add summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.stack{display:grid;gap:12px;margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.reminder{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.reminder div{display:grid}
+.reminder.late .small{color:var(--bad)}
+.reminder.done b{text-decoration:line-through;color:var(--muted)}
+.late-panel{border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+a.late{color:var(--bad);font-weight:700}
+.count{display:inline-block;font-size:12px;font-weight:700;background:var(--surface-2);border-radius:999px;padding:0 8px;color:var(--muted);vertical-align:middle}
+.activity-form{display:grid;grid-template-columns:170px 200px minmax(0,1fr) auto;gap:12px;align-items:end;margin-bottom:16px}
+.activity-form textarea{resize:vertical}
+.timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:14px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.timeline li.sys::before{background:var(--seal)}
+.timeline p{margin:2px 0 0}
+.timeline li.sys p{color:var(--muted)}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(205px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.board .col{grid-template-columns:minmax(0,1fr);background:var(--surface-2);border-radius:var(--r);padding:12px;display:grid;gap:10px;min-width:0}
+.board .col header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.board .col h2{font-size:14px;margin:0}
+.board .col.st-ganho{box-shadow:inset 0 3px 0 var(--good)}
+.board .col.st-perdido{box-shadow:inset 0 3px 0 var(--bad)}
+.board .card{grid-template-columns:minmax(0,1fr);min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px}
+.board .card .due{color:var(--brand)}
+.board .card .due.late{color:var(--bad)}
+.board .move{display:flex;gap:6px;margin-top:4px}
+.board .move .inp{flex:1;min-width:0;padding:5px 8px;font-size:13px}
+.board .move .btn{padding:5px 10px;font-size:13px}
+.empty-col{text-align:center;padding:10px 0}
+@media (max-width:860px){.activity-form{grid-template-columns:1fr 1fr}.activity-form .grow{grid-column:1/-1}}
